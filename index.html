@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Challenge – Presentasjon</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    background: #0a0a14;
+    color: #e8e8f0;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- Slide container ---------- */
+  .deck {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    padding: 4vh 6vw;
+    overflow-y: auto;
+    background: radial-gradient(ellipse at top left, rgba(99, 102, 241, 0.12), transparent 55%),
+                radial-gradient(ellipse at bottom right, rgba(6, 182, 212, 0.10), transparent 55%),
+                linear-gradient(135deg, #0f0f1f 0%, #15152a 50%, #0f0f1f 100%);
+    animation: fadeIn 0.45s ease forwards;
+  }
+
+  .slide.active { display: flex; flex-direction: column; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---------- Typography ---------- */
+  h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.5px; }
+
+  .kicker {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    padding: 0.35rem 1rem;
+    border-radius: 50px;
+    background: rgba(99, 102, 241, 0.15);
+    border: 1px solid rgba(99, 102, 241, 0.35);
+    color: #a5b4fc;
+    margin-bottom: 1.2rem;
+  }
+
+  .slide h1 {
+    font-size: clamp(2.6rem, 6vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    background: linear-gradient(135deg, #e8e8ff 0%, #a5b4fc 50%, #67e8f9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.5rem;
+  }
+
+  .slide h2 {
+    font-size: clamp(1.8rem, 3.4vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    color: #f0f0ff;
+  }
+
+  .slide h3 {
+    font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    color: #c7d2fe;
+  }
+
+  .lead {
+    font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+    line-height: 1.6;
+    color: #c4c4d4;
+    max-width: 980px;
+  }
+
+  /* ---------- Slide 1: cover ---------- */
+  .cover {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .cover .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    padding: 0.5rem 1.4rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #c7d2fe;
+  }
+
+  .cover h1 {
+    font-size: clamp(3.2rem, 9vw, 8rem);
+    margin-bottom: 0.5rem;
+  }
+
+  .cover .subtitle {
+    font-size: clamp(1rem, 1.6vw, 1.4rem);
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #8b8ba0;
+    margin-bottom: 1.5rem;
+  }
+
+  .cover .date {
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    color: #a5b4fc;
+    font-weight: 600;
+    margin-bottom: 2rem;
+  }
+
+  .cover .emoji-row {
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    letter-spacing: 8px;
+  }
+
+  .cover .host {
+    margin-top: 3rem;
+    font-size: 0.95rem;
+    color: #8b8ba0;
+    letter-spacing: 1px;
+  }
+
+  /* ---------- Timeline (program) ---------- */
+  .timeline {
+    margin-top: 1.5rem;
+    display: grid;
+    gap: 0.9rem;
+    max-width: 1100px;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 1.5rem;
+    padding: 1.1rem 1.3rem;
+    background: rgba(99, 102, 241, 0.06);
+    border: 1px solid rgba(99, 102, 241, 0.15);
+    border-radius: 14px;
+    transition: all 0.3s;
+  }
+
+  .timeline-item:hover {
+    background: rgba(99, 102, 241, 0.12);
+    border-color: rgba(99, 102, 241, 0.35);
+    transform: translateX(4px);
+  }
+
+  .timeline-item.highlight {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(6, 182, 212, 0.15));
+    border-color: rgba(139, 92, 246, 0.5);
+  }
+
+  .time {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    color: #67e8f9;
+    font-size: 1.05rem;
+  }
+
+  .desc {
+    color: #d4d4e4;
+    font-size: 1.05rem;
+    line-height: 1.45;
+  }
+
+  .desc strong { color: #f0f0ff; }
+
+  /* ---------- Cards grid ---------- */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .card {
+    background: rgba(20, 22, 45, 0.75);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 18px;
+    padding: 1.8rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card:hover {
+    border-color: rgba(139, 92, 246, 0.5);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(99, 102, 241, 0.15);
+  }
+
+  .card-icon {
+    font-size: 2.2rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .card h3 {
+    font-size: 1.35rem;
+    color: #e8e8ff;
+    margin-bottom: 0.8rem;
+  }
+
+  .card p, .card li {
+    font-size: 0.98rem;
+    color: #b4b4c8;
+    line-height: 1.55;
+  }
+
+  .card ul {
+    list-style: none;
+    margin-top: 0.5rem;
+  }
+
+  .card li {
+    padding-left: 1.3rem;
+    position: relative;
+    margin-bottom: 0.4rem;
+  }
+
+  .card li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: #67e8f9;
+    font-weight: bold;
+  }
+
+  .card .tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 0.25rem 0.7rem;
+    border-radius: 4px;
+    margin-bottom: 0.9rem;
+  }
+
+  .tag-cowork { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
+  .tag-desktop { background: rgba(99, 102, 241, 0.15); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.3); }
+  .tag-code { background: rgba(236, 72, 153, 0.15); color: #f9a8d4; border: 1px solid rgba(236, 72, 153, 0.3); }
+
+  /* ---------- Model comparison ---------- */
+  .model-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .model-card {
+    background: rgba(20, 22, 45, 0.75);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    border-radius: 18px;
+    padding: 1.8rem;
+    position: relative;
+  }
+
+  .model-card.featured {
+    border: 2px solid rgba(139, 92, 246, 0.6);
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(139, 92, 246, 0.08));
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.2);
+  }
+
+  .model-card .featured-tag {
+    position: absolute;
+    top: -12px;
+    right: 1.5rem;
+    background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 0.3rem 0.9rem;
+    border-radius: 50px;
+    text-transform: uppercase;
+  }
+
+  .model-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #f0f0ff;
+    margin-bottom: 0.3rem;
+  }
+
+  .model-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: #67e8f9;
+    margin-bottom: 1.2rem;
+  }
+
+  .bar-row {
+    display: grid;
+    grid-template-columns: 90px 1fr 50px;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.7rem;
+    font-size: 0.88rem;
+  }
+
+  .bar-label { color: #9999ad; }
+  .bar-value { color: #c7d2fe; text-align: right; font-weight: 600; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; }
+
+  .bar {
+    height: 8px;
+    background: rgba(99, 102, 241, 0.15);
+    border-radius: 50px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 50px;
+    background: linear-gradient(90deg, #6366f1, #8b5cf6, #06b6d4);
+  }
+
+  /* ---------- Teams ---------- */
+  .teams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.3rem;
+    margin-top: 1.5rem;
+  }
+
+  .team-card {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.06));
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    border-radius: 20px;
+    padding: 1.8rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .team-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #6366f1, #8b5cf6, #06b6d4);
+  }
+
+  .team-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(139, 92, 246, 0.6);
+    box-shadow: 0 20px 50px rgba(99, 102, 241, 0.2);
+  }
+
+  .team-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #67e8f9;
+    margin-bottom: 0.8rem;
+  }
+
+  .team-names {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #f0f0ff;
+  }
+
+  .team-amp {
+    color: #a5b4fc;
+    font-weight: 400;
+    font-size: 1.3rem;
+  }
+
+  .team-avatars {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.15);
+  }
+
+  .avatar.alt { background: linear-gradient(135deg, #06b6d4, #8b5cf6); }
+
+  /* ---------- Task slides ---------- */
+  .task-body {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2.2rem;
+    margin-top: 1rem;
+    align-items: start;
+  }
+
+  .task-body.stacked {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .req-list {
+    background: rgba(20, 22, 45, 0.7);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    border-radius: 16px;
+    padding: 1.5rem 1.8rem;
+  }
+
+  .req-list h3 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #67e8f9;
+    margin-bottom: 1rem;
+  }
+
+  .req-list ul { list-style: none; }
+
+  .req-list li {
+    padding: 0.65rem 0 0.65rem 2rem;
+    position: relative;
+    color: #d4d4e4;
+    font-size: 1rem;
+    line-height: 1.45;
+    border-bottom: 1px dashed rgba(99, 102, 241, 0.12);
+  }
+
+  .req-list li:last-child { border-bottom: none; }
+
+  .req-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0.3rem;
+    top: 0.65rem;
+    color: #6ee7b7;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  .req-list li strong { color: #f0f0ff; font-weight: 600; }
+
+  /* Sources list */
+  .sources {
+    background: linear-gradient(135deg, rgba(20, 22, 45, 0.9), rgba(30, 30, 55, 0.7));
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    border-radius: 16px;
+    padding: 1.5rem 1.8rem;
+  }
+
+  .sources h3 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #f9a8d4;
+    margin-bottom: 1rem;
+  }
+
+  .source-item {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 0.9rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+    align-items: center;
+  }
+
+  .source-item:last-child { border-bottom: none; }
+
+  .source-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(139, 92, 246, 0.25);
+    color: #e8e8ff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .source-text {
+    font-size: 0.98rem;
+    color: #d4d4e4;
+  }
+
+  .source-text small {
+    display: block;
+    color: #8b8ba0;
+    font-size: 0.8rem;
+    margin-top: 0.1rem;
+  }
+
+  /* Page preview mock */
+  .page-mock {
+    background: #fafafa;
+    border-radius: 12px;
+    padding: 2rem;
+    color: #222;
+    font-family: 'Times New Roman', serif;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    position: relative;
+    min-height: 340px;
+  }
+
+  .page-mock h4 {
+    font-size: 1.6rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    letter-spacing: 1px;
+    color: #1a1a2e;
+    font-family: 'Times New Roman', serif;
+  }
+
+  .page-mock .toc-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .page-mock .toc-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.3rem 0;
+    font-size: 0.88rem;
+    border-bottom: 1px dotted #bbb;
+  }
+
+  .page-mock .toc-item a {
+    color: #1a5aad;
+    text-decoration: underline;
+  }
+
+  .page-mock .page-num {
+    position: absolute;
+    bottom: 1rem;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #dc2626;
+    font-family: 'Space Grotesk', sans-serif;
+    line-height: 1;
+  }
+
+  /* Drainage diagram */
+  .drainage-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 1rem;
+  }
+
+  .drainage-card {
+    background: rgba(20, 22, 45, 0.7);
+    border-radius: 16px;
+    padding: 1.4rem;
+    border: 2px solid transparent;
+  }
+
+  .drainage-card.correct {
+    border-color: rgba(34, 197, 94, 0.4);
+    box-shadow: 0 0 30px rgba(34, 197, 94, 0.1);
+  }
+
+  .drainage-card.wrong {
+    border-color: rgba(239, 68, 68, 0.4);
+    box-shadow: 0 0 30px rgba(239, 68, 68, 0.1);
+  }
+
+  .drainage-card h3 {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.9rem;
+  }
+
+  .drainage-card.correct h3 { color: #6ee7b7; }
+  .drainage-card.wrong h3 { color: #fca5a5; }
+
+  .drainage-card ul { list-style: none; }
+  .drainage-card li {
+    padding: 0.4rem 0 0.4rem 1.6rem;
+    position: relative;
+    color: #d4d4e4;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .drainage-card.correct li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #6ee7b7;
+    font-weight: 700;
+  }
+
+  .drainage-card.wrong li::before {
+    content: "✗";
+    position: absolute;
+    left: 0;
+    color: #fca5a5;
+    font-weight: 700;
+  }
+
+  /* ---------- Navigation bar ---------- */
+  .nav-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    background: rgba(10, 10, 20, 0.75);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(99, 102, 241, 0.15);
+    z-index: 100;
+    font-size: 0.82rem;
+    color: #8b8ba0;
+  }
+
+  .nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .nav-btn {
+    background: rgba(99, 102, 241, 0.12);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    color: #c7d2fe;
+    width: 34px;
+    height: 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-btn:hover {
+    background: rgba(99, 102, 241, 0.25);
+    border-color: rgba(99, 102, 241, 0.5);
+    color: #fff;
+  }
+
+  .slide-counter {
+    font-family: 'JetBrains Mono', monospace;
+    color: #a5b4fc;
+    font-weight: 600;
+    min-width: 60px;
+    text-align: center;
+  }
+
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #6366f1, #8b5cf6, #06b6d4);
+    z-index: 101;
+    transition: width 0.3s ease;
+  }
+
+  .hint {
+    font-size: 0.75rem;
+    color: #6b6b80;
+    letter-spacing: 1px;
+  }
+
+  /* ---------- Slide footer brand ---------- */
+  .brand {
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #6b6b80;
+    font-weight: 600;
+  }
+
+  .brand span { color: #a5b4fc; }
+
+  /* Center helpers */
+  .center-v { justify-content: center; }
+  .tight-top { margin-top: 0.5rem; }
+
+  .note {
+    margin-top: 1.5rem;
+    padding: 1rem 1.3rem;
+    background: rgba(251, 191, 36, 0.08);
+    border-left: 3px solid #fbbf24;
+    border-radius: 8px;
+    color: #fde68a;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .pill {
+    display: inline-block;
+    background: rgba(99, 102, 241, 0.18);
+    color: #c7d2fe;
+    padding: 0.25rem 0.8rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-right: 0.4rem;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+  }
+
+  .pill.hot { background: rgba(251, 191, 36, 0.15); color: #fcd34d; border-color: rgba(251, 191, 36, 0.35); }
+
+  /* Large emoji / visual on cover ish slides */
+  .big-vis {
+    font-size: clamp(5rem, 10vw, 9rem);
+    text-align: center;
+    line-height: 1;
+    margin: 1.5rem 0;
+  }
+
+  /* Closing slide */
+  .closing {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .closing h1 {
+    font-size: clamp(3rem, 7vw, 6rem);
+  }
+
+  .closing .venue {
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    color: #c7d2fe;
+    margin-top: 1rem;
+  }
+
+  @media print {
+    body { overflow: visible; }
+    .nav-bar, .progress-bar { display: none; }
+    .deck { height: auto; }
+    .slide { display: flex !important; page-break-after: always; position: relative; inset: auto; min-height: 100vh; }
+  }
+
+  @media (max-width: 900px) {
+    .grid-2, .grid-3, .model-grid, .task-body, .drainage-wrap { grid-template-columns: 1fr; }
+    .teams-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ---------- Mobile tuning (phones) ---------- */
+  @media (max-width: 640px) {
+    html, body { overflow: auto; height: auto; }
+    .deck { height: auto; min-height: 100vh; }
+
+    .slide {
+      position: relative;
+      inset: auto;
+      padding: 2.2rem 1.2rem 5rem;
+      min-height: 100vh;
+      overflow-y: visible;
+    }
+
+    .brand {
+      position: static;
+      display: block;
+      text-align: right;
+      margin-bottom: 0.4rem;
+      font-size: 0.65rem;
+    }
+
+    .kicker {
+      font-size: 0.68rem;
+      padding: 0.28rem 0.75rem;
+      letter-spacing: 2px;
+      margin-bottom: 0.8rem;
+    }
+
+    .slide h1 { font-size: 2.2rem; margin-bottom: 0.8rem; }
+    .slide h2 { font-size: 1.55rem; margin-bottom: 0.8rem; line-height: 1.15; }
+    .slide h3 { font-size: 1.05rem; }
+    .lead { font-size: 0.98rem; line-height: 1.55; }
+
+    .cover h1 { font-size: 2.8rem; line-height: 1.05; }
+    .cover .subtitle { font-size: 0.8rem; letter-spacing: 2px; }
+    .cover .date { font-size: 0.92rem; }
+    .cover .emoji-row { font-size: 1.6rem; letter-spacing: 4px; }
+    .cover .host { font-size: 0.78rem; margin-top: 1.5rem; }
+
+    /* All grids collapse to single column */
+    .grid-2, .grid-3, .model-grid, .task-body, .drainage-wrap,
+    .task-body.stacked, .teams-grid {
+      grid-template-columns: 1fr !important;
+      gap: 1rem;
+    }
+
+    .card, .model-card, .req-list, .sources,
+    .drainage-card, .team-card {
+      padding: 1.1rem;
+      border-radius: 14px;
+    }
+
+    .card-icon { font-size: 1.8rem; }
+    .card h3 { font-size: 1.1rem; }
+    .card p, .card li, .drainage-card li { font-size: 0.92rem; }
+
+    /* Timeline — stack label above text on narrow */
+    .timeline-item {
+      grid-template-columns: 1fr;
+      gap: 0.3rem;
+      padding: 0.9rem 1rem;
+    }
+    .time { font-size: 0.92rem; }
+    .desc { font-size: 0.95rem; }
+
+    /* Model picker mock — slightly tighter */
+    .model-name { font-size: 1.3rem; }
+    .bar-row { grid-template-columns: 70px 1fr 50px; font-size: 0.8rem; }
+
+    /* Team cards */
+    .team-names { font-size: 1.2rem; }
+    .avatar { width: 40px; height: 40px; font-size: 0.95rem; }
+
+    /* Page-mock: smaller page-number, smaller TOC */
+    .page-mock { padding: 1.3rem; min-height: 260px; }
+    .page-mock h4 { font-size: 1.2rem; margin-bottom: 1rem; }
+    .page-mock .toc-item { font-size: 0.78rem; }
+    .page-mock .page-num { font-size: 2.4rem; bottom: 0.6rem; }
+
+    /* Source list */
+    .source-item { grid-template-columns: 26px 1fr; gap: 0.6rem; }
+    .source-num { width: 24px; height: 24px; font-size: 0.75rem; }
+    .source-text { font-size: 0.88rem; }
+
+    /* Notes compact */
+    .note { font-size: 0.88rem; padding: 0.8rem 1rem; margin-top: 1rem; }
+
+    /* Nav bar — tighten so it doesn't overlap content */
+    .nav-bar { height: 44px; padding: 0 0.7rem; font-size: 0.7rem; }
+    .nav-bar .hint { display: none; }
+    .nav-btn { width: 30px; height: 28px; font-size: 0.9rem; }
+    .slide-counter { font-size: 0.75rem; min-width: 50px; }
+
+    /* Pills wrap nicely */
+    .pill { font-size: 0.78rem; padding: 0.2rem 0.6rem; margin-bottom: 0.3rem; display: inline-block; }
+
+    /* Ensure leading paragraphs in hero-like slides breathe */
+    .closing h1 { font-size: 2.4rem; }
+    .big-vis { font-size: 3.5rem; margin: 1rem 0; }
+  }
+
+  /* Very small screens — extra tightening */
+  @media (max-width: 380px) {
+    .slide { padding: 1.8rem 0.9rem 5rem; }
+    .slide h1 { font-size: 1.9rem; }
+    .slide h2 { font-size: 1.35rem; }
+    .teams-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<div class="deck" id="deck">
+
+  <!-- ================= SLIDE 1 — COVER ================= -->
+  <section class="slide cover active">
+    <div class="badge">Oslo Advokatkontor AS</div>
+    <h1>CLAUDE<br>CHALLENGE</h1>
+    <div class="subtitle">Lær av hverandre &mdash; bli bedre sammen</div>
+    <div class="date">Fredag 17. april 2026 &middot; 08:30&ndash;13:00</div>
+    <div class="emoji-row">🤖 &nbsp; ⚖️ &nbsp; 💡 &nbsp; 🍕</div>
+    <div class="host">Arrangert av Glenn &amp; Geir &middot; Leif Tronstads plass 6, Sandvika</div>
+  </section>
+
+  <!-- ================= SLIDE 2 — PROGRAM ================= -->
+  <section class="slide">
+    <div class="brand">Claude <span>Challenge</span></div>
+    <div class="kicker">Programmet</div>
+    <h2>Dagens agenda</h2>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="time">08:30 &ndash; 09:00</div>
+        <div class="desc">Kaffe og mingling ☕</div>
+      </div>
+      <div class="timeline-item highlight">
+        <div class="time">09:00 &ndash; 09:30</div>
+        <div class="desc"><strong>Oppsett &amp; innledning</strong> &mdash; Cowork vs Desktop vs Code, modellvalg, Opus 4.7 &amp; max-kapasitet</div>
+      </div>
+      <div class="timeline-item">
+        <div class="time">09:30 &ndash; 10:15</div>
+        <div class="desc"><strong>Oppgave 1</strong> &mdash; Lag en SKILL: «Juridisk Utdrag» 🤖</div>
+      </div>
+      <div class="timeline-item">
+        <div class="time">10:15 &ndash; 11:00</div>
+        <div class="desc"><strong>Oppgave 2</strong> &mdash; HTML-illustrasjon: riktig vs. feil drenering 🏠</div>
+      </div>
+      <div class="timeline-item">
+        <div class="time">11:15 &ndash; 12:00</div>
+        <div class="desc"><strong>Presentasjon</strong> &mdash; alle team viser løsningene sine &mdash; vi plukker de beste ideene 💡</div>
+      </div>
+      <div class="timeline-item">
+        <div class="time">12:00 &ndash; 13:00</div>
+        <div class="desc"><strong>Pizzalunsj</strong> på Villa Paradiso i Sandvika 🍕</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 3 — PLATFORMS ================= -->
+  <section class="slide">
+    <div class="brand">Del 1 &middot; <span>Vår arbeidsflate</span></div>
+    <div class="kicker">Kl. 09:00 &ndash; 09:30</div>
+    <h2>Vi bruker Claude Desktop &mdash; Team Claude</h2>
+    <p class="lead">Vi jobber utelukkende i <strong>Claude Desktop-appen</strong> &mdash; ikke i nettleseren. Både <strong>Cowork og Code jobber i lokale mapper</strong> på maskinen din (synket med Google Disk). Alt Claude lager, havner i den mappen du har åpnet &mdash; og det er der du finner dokumentene igjen.</p>
+
+    <div class="grid-2 tight-top">
+      <div class="card">
+        <div class="card-icon">💻</div>
+        <h3>Hvorfor Desktop (og ikke web)?</h3>
+        <ul>
+          <li><strong>Lokale filer</strong> &mdash; saksmapper direkte fra Google Drive-sync</li>
+          <li><strong>MCP-servere</strong> &mdash; Gmail, Drive, Word, kalender, PDF</li>
+          <li><strong>Offline-tilgang</strong> til dokumenter du har synket ned</li>
+          <li><strong>Bedre personvern</strong> &mdash; filer leses lokalt, ikke lastes opp</li>
+          <li><strong>Eget vindu</strong> &mdash; raskere å åpne, skiller fra nettleseren</li>
+          <li><strong>Samme konto for hele teamet</strong> &mdash; Team Claude-abonnement</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎛️</div>
+        <h3>Tre moduser inni Desktop</h3>
+        <ul>
+          <li><strong>Chat</strong> &mdash; vanlig samtale, rask research, utkast og svar</li>
+          <li><strong>Cowork</strong> &mdash; delte arbeidsrom og artefakter, samarbeid på samme dokument</li>
+          <li><strong>Code</strong> &mdash; agentisk modus som jobber direkte i filsystemet, skriver og endrer filer, bygger skills og kjører kommandoer</li>
+        </ul>
+        <p style="margin-top: 1rem; color: #c4c4d4; font-size: 0.92rem;">I Code-modus velger du modell og «effort» selv &mdash; det tar vi på neste slide.</p>
+      </div>
+    </div>
+
+    <div class="note" style="background: rgba(103, 232, 249, 0.08); border-left-color: #67e8f9; color: #a7f3f9;">
+      <strong style="color: #e8e8ff;">💡 Proff-tips &mdash; lag notat etter hver analyse:</strong> Når du f.eks. har analysert et prosesskriv med bilag, be Claude lage et kort <strong>notat</strong> som lagres i saksmappen. Neste gang du åpner samme sak, leser Claude notatet først og er umiddelbart oppdatert &mdash; svarene blir raskere og mer presise, og du slipper å forklare saken på nytt.
+    </div>
+
+    <div class="note">
+      <strong>Tommelfingerregel:</strong> Chat til samtale og korte svar. Cowork når flere skal jobbe på samme artefakt. Code når Claude skal skrive filer, lage skills eller kjøre flere steg i en saksmappe.
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 4 — MODEL COMPARISON ================= -->
+  <section class="slide">
+    <div class="brand">Del 1 &middot; <span>Modellvalg i Code</span></div>
+    <div class="kicker">Kun i Code-modus</div>
+    <h2>Velg modell og styrke selv</h2>
+    <p class="lead">I <strong>Code-modus</strong> kan du velge både <strong>modell</strong> og <strong>«effort»</strong> (hvor mye tenkekraft Claude skal bruke). Velg det beste og dyreste &mdash; men følg med på kapasitetsvinduet ditt.</p>
+
+    <div class="task-body tight-top">
+      <div>
+        <div style="background: #1a1a1a; border-radius: 14px; padding: 1.3rem; border: 1px solid rgba(255,255,255,0.1); max-width: 460px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; color: #8b8ba0; font-size: 0.85rem; margin-bottom: 0.7rem;">
+            <span>Models</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;">⇧ ⌘ I</span>
+          </div>
+          <div style="display: grid; gap: 0.3rem; margin-bottom: 1rem; font-size: 0.95rem;">
+            <div style="display: flex; justify-content: space-between; padding: 0.5rem 0.8rem; color: #e8e8f0; border-radius: 6px;"><span>Opus 4.7</span><span style="color: #6b6b80;">1</span></div>
+            <div style="display: flex; justify-content: space-between; padding: 0.5rem 0.8rem; color: #e8e8f0; border-radius: 6px; background: rgba(139, 92, 246, 0.15);"><span>Opus 4.7 <span style="color: #8b8ba0; font-size: 0.85rem;">1M</span> &nbsp;✓</span><span style="color: #6b6b80;">2</span></div>
+            <div style="display: flex; justify-content: space-between; padding: 0.5rem 0.8rem; color: #e8e8f0; border-radius: 6px;"><span>Sonnet 4.6</span><span style="color: #6b6b80;">3</span></div>
+            <div style="display: flex; justify-content: space-between; padding: 0.5rem 0.8rem; color: #e8e8f0; border-radius: 6px;"><span>Haiku 4.5</span><span style="color: #6b6b80;">4</span></div>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; color: #8b8ba0; font-size: 0.85rem; margin-bottom: 0.7rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 0.9rem;">
+            <span>Effort</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;">⇧ ⌘ E</span>
+          </div>
+          <div style="display: grid; gap: 0.2rem; font-size: 0.95rem;">
+            <div style="padding: 0.45rem 0.8rem; color: #b4b4c8;">Low</div>
+            <div style="padding: 0.45rem 0.8rem; color: #b4b4c8;">Medium</div>
+            <div style="padding: 0.45rem 0.8rem; color: #b4b4c8;">High</div>
+            <div style="padding: 0.45rem 0.8rem; color: #b4b4c8; background: rgba(255,255,255,0.04); border-radius: 6px;">Extra high</div>
+            <div style="display: flex; justify-content: space-between; padding: 0.45rem 0.8rem; color: #e8e8f0; background: rgba(139, 92, 246, 0.18); border-radius: 6px; font-weight: 600;"><span>Max</span><span style="color: #67e8f9;">✓</span></div>
+          </div>
+          <div style="margin-top: 1rem; text-align: right;">
+            <span style="background: rgba(139, 92, 246, 0.2); border: 1px solid rgba(139, 92, 246, 0.4); color: #c7d2fe; padding: 0.35rem 0.8rem; border-radius: 50px; font-size: 0.82rem; font-family: 'JetBrains Mono', monospace;">Opus 4.7 1M · Max</span>
+          </div>
+        </div>
+        <p style="margin-top: 1rem; font-size: 0.85rem; color: #8b8ba0; text-align: center; max-width: 460px;">Slik ser modellvelgeren ut i Claude Desktop Code-modus.</p>
+      </div>
+
+      <div>
+        <div class="req-list">
+          <h3>Slik velger du</h3>
+          <ul>
+            <li><strong>Modell:</strong> Opus 4.7 (1M) &mdash; best kvalitet, størst kontekstvindu</li>
+            <li><strong>Effort: Max</strong> &mdash; maks tenkekraft før svar</li>
+            <li>Sonnet 4.6 er et godt valg til rask daglig research</li>
+            <li>Haiku 4.5 til korte, lette oppgaver</li>
+            <li><strong>Følg med på kapasitetsvinduet</strong> &mdash; Opus Max bruker mest</li>
+            <li>Bytt ned til Sonnet når du nærmer deg kvote</li>
+          </ul>
+        </div>
+
+        <div class="note" style="margin-top: 1.2rem;">
+          <strong>I dag:</strong> Alle lag bruker <code style="background: rgba(251,191,36,0.15); padding: 0.1rem 0.4rem; border-radius: 4px;">Opus 4.7 1M · Max</code> &mdash; det gir best resultat på oppgavene. Hvis noen går tom for kapasitet, bytt til Sonnet 4.6.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 5 — MAX KAPASITET ================= -->
+  <section class="slide">
+    <div class="brand">Del 1 &middot; <span>Maks ytelse</span></div>
+    <div class="kicker">Opus 4.7 + max</div>
+    <h2>Når er det verdt å betale mer?</h2>
+    <p class="lead">Maks-kapasitet gir mer «tenkekraft» og større kontekstvindu. Koster mer &mdash; men sparer timer på komplekse saker.</p>
+
+    <div class="grid-2 tight-top">
+      <div class="card">
+        <div class="card-icon">🧠</div>
+        <h3>Hva du får med Opus 4.7 &amp; max</h3>
+        <ul>
+          <li><strong>1 million token kontekst</strong> &mdash; hele saksmapper på én gang</li>
+          <li><strong>Dypere resonnement</strong> &mdash; bedre på juridisk subsumsjon</li>
+          <li><strong>Ekstra «thinking tokens»</strong> &mdash; modellen planlegger før svar</li>
+          <li><strong>Stabile utdrag</strong> &mdash; finner detaljer i hele dokumentet</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon">💰</div>
+        <h3>Bruk det når&hellip;</h3>
+        <ul>
+          <li>Du analyserer flere lange tilstandsrapporter og skaderapporter</li>
+          <li>Du skriver stevning eller anke</li>
+          <li>Du trenger nyansert juridisk vurdering</li>
+          <li>Feil koster mer enn noen ekstra kroner på API-et</li>
+        </ul>
+        <div style="margin-top: 1.2rem;">
+          <span class="pill hot">Bruk Sonnet</span> til daglig arbeid.
+          <span class="pill">Bruk Haiku</span> til klipp og lim.
+          <span class="pill hot">Opus-max</span> til det som virkelig teller.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 6 — TEAMENE ================= -->
+  <section class="slide">
+    <div class="brand">Claude <span>Challenge</span></div>
+    <div class="kicker">Lag-inndeling</div>
+    <h2>Fem team &mdash; to advokater hver</h2>
+    <p class="lead">Samme oppgave, ulike tilnærminger. Det er nettopp det som gir oss mest!</p>
+
+    <div class="teams-grid">
+      <div class="team-card">
+        <div class="team-number">Team 1</div>
+        <div class="team-avatars">
+          <div class="avatar">B</div>
+          <div class="avatar alt">T</div>
+        </div>
+        <div class="team-names">Bård <span class="team-amp">&amp;</span> Tine</div>
+      </div>
+      <div class="team-card">
+        <div class="team-number">Team 2</div>
+        <div class="team-avatars">
+          <div class="avatar">R</div>
+          <div class="avatar alt">V</div>
+        </div>
+        <div class="team-names">Rolf <span class="team-amp">&amp;</span> Vilde</div>
+      </div>
+      <div class="team-card">
+        <div class="team-number">Team 3</div>
+        <div class="team-avatars">
+          <div class="avatar">S</div>
+          <div class="avatar alt">S</div>
+        </div>
+        <div class="team-names">Stian <span class="team-amp">&amp;</span> Sanna</div>
+      </div>
+      <div class="team-card">
+        <div class="team-number">Team 4</div>
+        <div class="team-avatars">
+          <div class="avatar">K</div>
+          <div class="avatar alt">T</div>
+        </div>
+        <div class="team-names">Katrine <span class="team-amp">&amp;</span> Torstein</div>
+      </div>
+      <div class="team-card">
+        <div class="team-number">Team 5</div>
+        <div class="team-avatars">
+          <div class="avatar">G</div>
+          <div class="avatar alt">G</div>
+        </div>
+        <div class="team-names">Geir <span class="team-amp">&amp;</span> Glenn</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 7 — OPPGAVE 1 ================= -->
+  <section class="slide">
+    <div class="brand">Oppgave <span>1</span></div>
+    <div class="kicker">Kl. 09:30 &ndash; 10:15</div>
+    <h2>Lag en SKILL: «Juridisk Utdrag»</h2>
+    <p class="lead">Teamet skal lage en Claude-skill som genererer et juridisk utdrag &mdash; en samlet PDF med forside, innholdsfortegnelse og 5 rettskilder.</p>
+
+    <div class="task-body">
+      <div class="req-list">
+        <h3>Krav til skillen</h3>
+        <ul>
+          <li><strong>Forside</strong> med tittel «JURIDISK UTDRAG»</li>
+          <li><strong>Innholdsfortegnelse</strong> med alle rettskildene listet opp</li>
+          <li><strong>Klikkbare linker</strong> i innholdsfortegnelsen &mdash; hopper direkte til rettskilden</li>
+          <li><strong>Sidetall i store røde tall</strong> &mdash; midtstilt nederst på siden</li>
+          <li>Hver rettskilde lastes ned som <strong>Word-fil</strong> og bakes inn i utdraget</li>
+          <li>Eksporteres til <strong>PDF &mdash; linkene må overleve konverteringen</strong></li>
+        </ul>
+      </div>
+
+      <div class="sources">
+        <h3>Rettskilder som skal inngå</h3>
+        <div class="source-item"><div class="source-num">1</div><div class="source-text">Avhendingslova<small>LOV-1992-07-03-93</small></div></div>
+        <div class="source-item"><div class="source-num">2</div><div class="source-text">Forskrift til avhendingslova<small>Tilstandsrapport mv.</small></div></div>
+        <div class="source-item"><div class="source-num">3</div><div class="source-text">HR-dom 11.11.2025</div></div>
+        <div class="source-item"><div class="source-num">4</div><div class="source-text">LB-dom 18.12.2025</div></div>
+        <div class="source-item"><div class="source-num">5</div><div class="source-text">LH-dom 22.12.2025</div></div>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Tips:</strong> Bruk <code>anthropic-skills:docx</code> og <code>anthropic-skills:pdf</code> som utgangspunkt &mdash; utforsk hvordan bokmerker og hyperlenker bevares i .docx → .pdf.
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 8 — OPPGAVE 1 PREVIEW ================= -->
+  <section class="slide">
+    <div class="brand">Oppgave <span>1</span></div>
+    <div class="kicker">Visuell referanse</div>
+    <h2>Slik kan resultatet se ut</h2>
+
+    <div class="task-body stacked">
+      <div>
+        <div class="page-mock">
+          <h4>JURIDISK UTDRAG</h4>
+          <div class="toc-title">Innholdsfortegnelse</div>
+          <div class="toc-item"><span><a href="#">1. Avhendingslova</a></span><span>3</span></div>
+          <div class="toc-item"><span><a href="#">2. Forskrift til avhendingslova</a></span><span>29</span></div>
+          <div class="toc-item"><span><a href="#">3. HR-dom 11.11.2025</a></span><span>44</span></div>
+          <div class="toc-item"><span><a href="#">4. LB-dom 18.12.2025</a></span><span>58</span></div>
+          <div class="toc-item"><span><a href="#">5. LH-dom 22.12.2025</a></span><span>71</span></div>
+          <div class="page-num">1</div>
+        </div>
+      </div>
+      <div>
+        <div class="req-list">
+          <h3>Det teknologien må løse</h3>
+          <ul>
+            <li><strong>Hente</strong> rettskildene fra Lovdata/lokal mappe</li>
+            <li><strong>Sammenslå</strong> dem i riktig rekkefølge</li>
+            <li><strong>Generere</strong> forside og TOC automatisk</li>
+            <li><strong>Sette inn bokmerker</strong> ved starten av hver kilde</li>
+            <li><strong>Lage hyperlenker</strong> fra TOC → bokmerker</li>
+            <li><strong>Paginering</strong> med rød, stor skrift nederst</li>
+            <li><strong>Eksport til PDF</strong> &mdash; behold bokmerker + linker</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 9 — OPPGAVE 2 ================= -->
+  <section class="slide">
+    <div class="brand">Oppgave <span>2</span></div>
+    <div class="kicker">Kl. 10:15 &ndash; 11:00</div>
+    <h2>HTML-illustrasjon: drenering</h2>
+    <p class="lead">Lag en illustrasjon som viser riktig byggemetode &mdash; og samme konstruksjon med en konkret byggefeil. Kilde: <strong>Byggforsk 514.221 &mdash; Fuktsikring av konstruksjoner mot grunnen (januar 2020)</strong>, Fig. 53.</p>
+
+    <div class="drainage-wrap">
+      <div class="drainage-card correct">
+        <h3>✓ Korrekt utførelse</h3>
+        <ul>
+          <li>Drensrør langs hele grunnmuren, koblet til <strong>husdrenskum</strong></li>
+          <li>Fall på drensledning: <strong>minst 1 : 200</strong> til kummen</li>
+          <li>Perforeringen (hullene) <strong>vender oppover</strong></li>
+          <li>Høyeste punkt med <strong>oppstikk for spyling</strong></li>
+          <li>Fra husdrenskum: fall videre ut til <strong>kommunal ledning</strong></li>
+          <li>Pukk / filterduk rundt drensrøret</li>
+        </ul>
+      </div>
+      <div class="drainage-card wrong">
+        <h3>✗ Mangelfull utførelse</h3>
+        <ul>
+          <li>Drensledning har <strong>stedvis motfall</strong> &mdash; vann blir stående i drensrør</li>
+          <li>Fra husdrenskum: <strong>ikke tilstrekkelig fall</strong> til kommunal ledning</li>
+          <li>Vann blir stående &mdash; fukt trekker inn mot grunnmur</li>
+          <li>Kjelleren har <strong>fuktskader</strong>, mugg og soppvekst</li>
+          <li>Avvik fra Byggforsk 514.221 &mdash; mangel etter avhl. § 3-2</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Forutsetning:</strong> Husdrenskum er pålagt tilkoblet kommunal avløpsledning. Illustrasjonen skal tydelig vise fallforhold, pilretning på vannstrøm og differansen mellom de to scenariene.
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 9b — BYGGFORSK FIG. 53 ================= -->
+  <section class="slide">
+    <div class="brand">Oppgave <span>2</span> &middot; referanse</div>
+    <div class="kicker">Byggforsk 514.221 &middot; Fig. 53</div>
+    <h2>Drensledning med uttrekk til husdrenskum</h2>
+    <p class="lead">Dette er figuren fra Byggforsk 514.221 som teamene skal gjengi i HTML &mdash; og deretter lage en «feil»-variant av. Legg merke til fall-pilene, høyeste punkt med spyleoppstikk, uttrekk og husdrenskum med eventuell ekstra spylekum.</p>
+
+    <div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; margin-top: 1rem; align-items: start;">
+      <div style="background: #fafafa; border-radius: 14px; padding: 1.5rem; box-shadow: 0 20px 50px rgba(0,0,0,0.35);">
+        <svg viewBox="0 0 900 640" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; font-family: 'Inter', sans-serif;">
+          <!--
+            Gjengivelse av Byggforsk 514.221 Fig. 53 — Drensledning med uttrekk til husdrenskum.
+            Layout:
+              • L-formet bygning (utspring på høyre side midt på)
+              • Stiplet drensledning hele veien rundt grunnmurens ytterkant
+              • Uttrekk stikker ut mellom bygning og husdrenskum (ikke fra grunnmuren selv)
+              • Høyeste punkt nede til venstre, med to små sirkler (spyleoppstikk)
+              • Ekstra spylekum nede til høyre
+              • Fallpiler: vertikal venstre (ned), horisontal bunn (høyre), vertikal høyre (opp mot uttrekk)
+          -->
+
+          <!-- Foundation (inner) L-shape: narrow grey band representing grunnmur -->
+          <!-- Outer polygon of grunnmur (L-shape) -->
+          <path d="M 150 120
+                   L 560 120
+                   L 560 220
+                   L 660 220
+                   L 660 440
+                   L 560 440
+                   L 560 500
+                   L 150 500
+                   Z
+                   M 170 140
+                   L 170 480
+                   L 540 480
+                   L 540 420
+                   L 640 420
+                   L 640 240
+                   L 540 240
+                   L 540 140
+                   Z"
+                fill="#d4d4d4" stroke="#222" stroke-width="1.5" fill-rule="evenodd"/>
+
+          <!-- Drensledning — dashed line, follows the full outer L-shape, ~20px outside the foundation -->
+          <path d="M 130 100
+                   L 580 100
+                   L 580 200
+                   L 680 200
+                   L 680 460
+                   L 580 460
+                   L 580 520
+                   L 130 520
+                   Z"
+                stroke="#222" stroke-width="1.8" fill="none" stroke-dasharray="8 6"/>
+
+          <!-- Drensledning label + bracket at top -->
+          <path d="M 230 60 L 230 78 L 420 78 L 420 60" stroke="#222" stroke-width="1.5" fill="none"/>
+          <text x="325" y="50" text-anchor="middle" font-size="17" fill="#222" font-weight="500">Drensledning</text>
+          <!-- tiny arrow from bracket down toward the dashed line -->
+          <line x1="325" y1="78" x2="360" y2="97" stroke="#222" stroke-width="1.5"/>
+          <polygon points="356,94 364,100 358,102" fill="#222"/>
+
+          <!-- Husdrenskum: circle outside the foundation, upper right, where uttrekk ends -->
+          <circle cx="770" cy="200" r="14" fill="white" stroke="#222" stroke-width="2"/>
+          <line x1="770" y1="186" x2="770" y2="170" stroke="#222" stroke-width="1.5"/>
+          <text x="788" y="175" font-size="16" fill="#222">Husdrenskum, se fig. 56</text>
+
+          <!-- Uttrekk: short dashed pipe from drensledning corner to husdrenskum -->
+          <line x1="680" y1="200" x2="756" y2="200" stroke="#222" stroke-width="1.8" stroke-dasharray="8 6"/>
+          <text x="700" y="230" font-size="16" fill="#222">Uttrekk</text>
+
+          <!-- Høyeste punkt (two small circles = spyleoppstikk) nede til venstre på drensledningen -->
+          <circle cx="145" cy="520" r="6" fill="white" stroke="#222" stroke-width="1.8"/>
+          <circle cx="162" cy="520" r="6" fill="white" stroke="#222" stroke-width="1.8"/>
+          <!-- Line from "Høyeste punkt" label up to the circles -->
+          <line x1="155" y1="555" x2="155" y2="528" stroke="#222" stroke-width="1.3"/>
+          <text x="60" y="572" font-size="13" fill="#222">Høyeste punkt,</text>
+          <text x="60" y="590" font-size="13" fill="#222">med oppstikk for spyling</text>
+          <text x="60" y="608" font-size="13" fill="#222">av drensledning, se fig. 57</text>
+
+          <!-- Ekstra spylekum nede til høyre -->
+          <line x1="580" y1="548" x2="735" y2="548" stroke="#222" stroke-width="1.8" stroke-dasharray="6 4"/>
+          <line x1="680" y1="520" x2="680" y2="548" stroke="#222" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <circle cx="750" cy="548" r="12" fill="white" stroke="#222" stroke-width="2"/>
+          <text x="600" y="585" font-size="14" fill="#222">Ev. ekstra kum for spyling</text>
+
+          <!-- Fall arrow VERTICAL LEFT — double-headed pointing down, along left side of drensledning -->
+          <line x1="90" y1="170" x2="90" y2="470" stroke="#222" stroke-width="1.3"/>
+          <!-- top cap -->
+          <line x1="82" y1="170" x2="98" y2="170" stroke="#222" stroke-width="1.3"/>
+          <!-- bottom arrow -->
+          <polygon points="84,470 96,470 90,484" fill="#222"/>
+          <text x="68" y="320" font-size="15" fill="#222" transform="rotate(-90 68 320)">Fall</text>
+
+          <!-- Fall arrow HORIZONTAL BOTTOM — from left toward right, along bottom drensledning -->
+          <line x1="230" y1="555" x2="520" y2="555" stroke="#222" stroke-width="1.3"/>
+          <!-- left cap -->
+          <line x1="230" y1="548" x2="230" y2="562" stroke="#222" stroke-width="1.3"/>
+          <!-- right arrowhead -->
+          <polygon points="520,550 520,560 534,555" fill="#222"/>
+          <text x="360" y="548" font-size="15" fill="#222">Fall</text>
+
+          <!-- Fall arrow VERTICAL RIGHT — along right side pointing UP toward uttrekk -->
+          <line x1="720" y1="420" x2="720" y2="240" stroke="#222" stroke-width="1.3"/>
+          <!-- bottom cap -->
+          <line x1="712" y1="420" x2="728" y2="420" stroke="#222" stroke-width="1.3"/>
+          <!-- top arrow -->
+          <polygon points="714,240 726,240 720,226" fill="#222"/>
+
+          <!-- SINTEF watermark bottom right -->
+          <text x="862" y="480" font-size="10" fill="#888" transform="rotate(-90 862 480)">© SINTEF</text>
+        </svg>
+        <div style="text-align: center; color: #222; font-size: 0.88rem; margin-top: 0.6rem;">
+          <strong>Fig. 53</strong> &mdash; Drensledning med uttrekk til husdrenskum.<br>
+          <em>Drensledningen bør legges med fall minst 1 : 200.</em>
+        </div>
+      </div>
+
+      <div class="req-list">
+        <h3>Nøkkelelementer i figuren</h3>
+        <ul>
+          <li><strong>Drensledning</strong> (stiplet) langs hele grunnmurens ytterside</li>
+          <li><strong>Høyeste punkt</strong> i hjørnet lengst fra kummen &mdash; med oppstikk for spyling</li>
+          <li><strong>Fall 1 : 200</strong> i begge retninger fra høyeste punkt mot kummen</li>
+          <li><strong>Uttrekk</strong> fra drensledning til husdrenskum</li>
+          <li><strong>Husdrenskum</strong> (fig. 56) der vannet samles</li>
+          <li><strong>Ev. ekstra kum</strong> for spyling &mdash; brukes ved lange strekk</li>
+          <li>Avstand fra høyeste punkt til kum <strong>bør ikke overstige 60 m</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 10 — PRESENTASJON ================= -->
+  <section class="slide center-v">
+    <div class="brand">Claude <span>Challenge</span></div>
+    <div class="kicker">Kl. 11:15 &ndash; 12:00</div>
+    <h2>Presentasjon av løsningene</h2>
+    <div class="big-vis">💡 🤝 🎤</div>
+    <p class="lead" style="text-align: center; margin: 0 auto;">
+      Hvert team viser sin løsning på storskjerm. Vi stiller spørsmål, sammenligner tilnærminger og plukker de beste ideene fra hverandre. Samme oppgave &mdash; ulike veier fram &mdash; det er sånn vi lærer best.
+    </p>
+    <div style="text-align: center; margin-top: 2rem;">
+      <span class="pill">~8 min per team</span>
+      <span class="pill">Spørsmål &amp; innspill</span>
+      <span class="pill hot">Beste triks plukkes opp</span>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 11 — LUNSJ ================= -->
+  <section class="slide closing">
+    <div class="kicker">Kl. 12:00 &ndash; 13:00</div>
+    <h1>Lunsj! 🍕</h1>
+    <div class="venue">Villa Paradiso &middot; Sandvika</div>
+    <div class="big-vis">🥂</div>
+    <p class="lead" style="text-align: center;">
+      Takk for en god formiddag &mdash; nå spiser vi pizza og snakker videre om det vi har lært.
+    </p>
+    <div style="margin-top: 2.5rem; font-size: 0.9rem; color: #6b6b80; letter-spacing: 2px; text-transform: uppercase;">
+      Oslo Advokatkontor AS &middot; 17. april 2026
+    </div>
+  </section>
+
+</div>
+
+<div class="nav-bar">
+  <div class="hint">← → piltaster &middot; mellomrom &middot; F for fullskjerm</div>
+  <div class="nav-controls">
+    <button class="nav-btn" onclick="go(-1)" title="Forrige">◀</button>
+    <span class="slide-counter" id="counter">1 / 12</span>
+    <button class="nav-btn" onclick="go(1)" title="Neste">▶</button>
+    <button class="nav-btn" onclick="toggleFullscreen()" title="Fullskjerm" style="margin-left: 0.4rem;">⛶</button>
+  </div>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  let current = 0;
+
+  function show(index) {
+    current = Math.max(0, Math.min(slides.length - 1, index));
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    counter.textContent = `${current + 1} / ${slides.length}`;
+    progress.style.width = `${((current + 1) / slides.length) * 100}%`;
+  }
+
+  function go(delta) { show(current + delta); }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); go(1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key.toLowerCase() === 'f') toggleFullscreen();
+    else if (/^[0-9]$/.test(e.key)) {
+      const n = parseInt(e.key);
+      if (n >= 1 && n <= slides.length) show(n - 1);
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.nav-btn') || e.target.closest('a')) return;
+    go(1);
+  });
+
+  show(0);
+</script>
+
+</body>
+</html>
